@@ -145,7 +145,7 @@ main{
 
 .stat-row{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(2,1fr);
   gap:10px;
 }
 .stat-card{
@@ -726,6 +726,10 @@ main{
           <div class="stat-num" id="stat-best">—</div>
           <div class="stat-label">nejlepší skóre</div>
         </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-avg">—</div>
+          <div class="stat-label">průměrné skóre</div>
+        </div>
       </div>
 
       <div>
@@ -908,6 +912,8 @@ async function renderHome(){
   let best = 0;
   hist.forEach(h=>{ if(h.pct>best) best=h.pct; });
   document.getElementById('stat-best').textContent = hist.length ? best+'%' : '—';
+  const avgPct = hist.length ? Math.round(hist.reduce((s,h)=>s+h.pct,0)/hist.length) : null;
+  document.getElementById('stat-avg').textContent = avgPct!==null ? avgPct+'%' : '—';
 
   const histEl = document.getElementById('home-history');
   if(hist.length===0){
